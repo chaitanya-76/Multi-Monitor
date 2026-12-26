@@ -1,8 +1,7 @@
-import React from 'react'
-import Login from './pages/Login'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import DeviceDetail from './pages/DeviceDetail'
+import Login from './pages/Login'
 
 const isAuthenticated = () => {
     return !!localStorage.getItem('access_token')
