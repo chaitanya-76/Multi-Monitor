@@ -116,8 +116,11 @@ def ensure_config(args):
 
 
 def check_auth(response):
-    if response.status_code == 401:
-        print('[auth] Device token was rejected. Run the agent with --reset to pair this machine again.')
+    if response.status_code in (401, 403):
+        print(
+            '[auth] This machine is not paired with the server (the device may have been deleted).\n'
+            '       Open the dashboard, click "Add device" to get a one-time code, then run the agent with --reset.'
+        )
         raise SystemExit(1)
 
 
