@@ -16,6 +16,7 @@ body {
 	margin: 0;
 	min-width: 320px;
 	min-height: 100vh;
+	background: #f2efe8;
 }
 
 ::selection {
@@ -38,10 +39,24 @@ a {
 	text-decoration: none;
 }
 
+/* Subtle architectural grid used behind app content */
+.paper-grid {
+	background-color: #f2efe8;
+	background-image:
+		linear-gradient(rgba(28, 27, 25, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(28, 27, 25, 0.035) 1px, transparent 1px);
+	background-size: 34px 34px;
+}
+
+.dot-grid-dark {
+	background-image: radial-gradient(rgba(242, 239, 232, 0.16) 1px, transparent 1px);
+	background-size: 14px 14px;
+}
+
 @keyframes rise-in {
 	from {
 		opacity: 0;
-		transform: translateY(10px);
+		transform: translateY(12px);
 	}
 	to {
 		opacity: 1;
@@ -75,6 +90,47 @@ a {
 	}
 }
 
+@keyframes pulse-ring {
+	0% {
+		transform: scale(0.7);
+		opacity: 0.75;
+	}
+	75%,
+	100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+
+@keyframes breathe {
+	0%,
+	100% {
+		opacity: 0.35;
+	}
+	50% {
+		opacity: 0.9;
+	}
+}
+
+@keyframes shimmer {
+	from {
+		background-position: -400px 0;
+	}
+	to {
+		background-position: 400px 0;
+	}
+}
+
+@keyframes blink-dot {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.25;
+	}
+}
+
 .animate-rise {
 	animation: rise-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -93,4 +149,34 @@ a {
 
 .chart-area {
 	animation: fade-in 700ms ease-out both;
+}
+
+.pulse-ring {
+	animation: pulse-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.breathe {
+	animation: breathe 2.4s ease-in-out infinite;
+}
+
+.blink-dot {
+	animation: blink-dot 1.8s ease-in-out infinite;
+}
+
+.skeleton {
+	background: linear-gradient(90deg, #e9e4da 0%, #f7f4ee 45%, #e9e4da 100%);
+	background-size: 400px 100%;
+	animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
