@@ -1,0 +1,18 @@
+# Local environment files (never commit secrets)
+.env
+backend/.env
+
+# Python
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Editors / OS
+.idea/
+.DS_Store
+Thumbs.db
+College, pura la laptop le jona plut list virtual machine persuading laptop, la laptop, liscon right server la laptop coon car philat philat, like tu serps kholpa, but website nom khoma domain usca domain free milta, git hubs, students cab segnis project le projet use interview interview or kiss
