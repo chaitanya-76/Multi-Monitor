@@ -1,4 +1,10 @@
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request as UrlRequest, urlopen
+
+from django.conf import settings
 from django.db import transaction
+from django.http import HttpResponse
 from django.utils import timezone
 from rest_framework import permissions, status, viewsets
 from rest_framework.response import Response
@@ -45,6 +51,36 @@ class EnrollmentCodeView(APIView):
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+class AgentDownloadView(APIView):
+    """Stream the latest agent script from GitHub as a file download."""
+
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        source_url = settings.AGENT_DOWNLOAD_URL
+        separator = '&' if '?' in source_url else '?'
+        # Cache-busting query so a newly pushed agent.py is served immediately.
+        url = f'{source_url}{separator}t={int(time.time())}'
+        try:
+            upstream_request = UrlRequest(
+                url,
+                headers={'User-Agent': 'Multi-Monitor-Download/1.0'},
+            )
+            with urlopen(upstream_request, timeout=10) as upstream:
+                content = upstream.read()
+        except (HTTPError, URLError, OSError):
+            return Response(
+                {'detail': 'Could not fetch the latest agent from GitHub. Please try again in a moment.'},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        response = HttpResponse(content, content_type='application/octet-stream')
+        response['Content-Disposition'] = 'attachment; filename="multi-monitor-agent.py"'
+        response['Cache-Control'] = 'no-store'
+        return response
 
 
 class EnrollView(APIView):

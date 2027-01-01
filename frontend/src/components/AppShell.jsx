@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import AgentDownload from './AgentDownload'
 
 const formatClockTime = (date) => date.toLocaleTimeString([], {
     hour: '2-digit',
@@ -81,7 +82,15 @@ const AppShell = ({ children, context = 'Overview' }) => {
                             </Link>
                         </nav>
 
-                        <div className="dot-grid-dark relative mt-8 overflow-hidden bg-[#1c1b19] p-4 text-[#f2efe8]">
+                        <div className="mt-6">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a8378]">Agent</p>
+                            <AgentDownload className="mt-3" label="Download agent" variant="sidebar" />
+                            <p className="mt-2 text-[10px] leading-4 text-[#8a8378]">
+                                Latest version from GitHub · Windows, Linux, macOS · no extra packages
+                            </p>
+                        </div>
+
+                        <div className="dot-grid-dark relative mt-6 overflow-hidden bg-[#1c1b19] p-4 text-[#f2efe8]">
                             <div className="relative">
                                 <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#a39b8f]">
                                     <span className="relative flex size-1.5">

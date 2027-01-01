@@ -2,6 +2,7 @@ import axios from 'axios'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE } from '../api'
+import AgentDownload from '../components/AgentDownload'
 
 const AUTH_URL = `${API_BASE}/auth`
 
@@ -106,6 +107,13 @@ const LoginForm = ({ onSwitch }) => {
                 New here?{' '}
                 <button className={linkButtonClass} onClick={onSwitch} type="button">Create an account</button>
             </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#d5cfc2] pt-5">
+                <AgentDownload label="Download the agent" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#8a8378]">
+                    Windows · Linux · macOS
+                </span>
+            </div>
         </form>
     )
 }
@@ -211,6 +219,13 @@ const RegisterForm = ({ onSwitch }) => {
                 Already registered?{' '}
                 <button className={linkButtonClass} onClick={onSwitch} type="button">Sign in</button>
             </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#d5cfc2] pt-5">
+                <AgentDownload label="Download the agent" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#8a8378]">
+                    Windows · Linux · macOS
+                </span>
+            </div>
         </form>
     )
 }

@@ -145,3 +145,11 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = [o for o in config('CORS_ALLOWED_ORIGINS', default='', cast=Csv()) if o]
 CSRF_TRUSTED_ORIGINS = [o for o in config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv()) if o]
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Raw GitHub URL for the monitoring agent. The download endpoint fetches this
+# on every request, so pushing a new agent.py to GitHub updates downloads
+# without redeploying the site. Override with AGENT_DOWNLOAD_URL if needed.
+AGENT_DOWNLOAD_URL = config(
+    'AGENT_DOWNLOAD_URL',
+    default='https://raw.githubusercontent.com/chaitanya-76/Multi-Monitor/main/monitoring-agent/Monitoring%20Agent/agent.py',
+)

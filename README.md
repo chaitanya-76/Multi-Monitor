@@ -13,7 +13,7 @@ Monitoring Agent (Python)  --HTTPS-->  Django REST API  <-->  React Dashboard
                                     PostgreSQL
 ```
 
-- **Monitoring agent** — a lightweight Python script that runs on each machine. Collects CPU/RAM/disk stats via `psutil` and reports them to the backend over authenticated HTTPS. Never receives inbound connections — all communication is outbound, so the server can never execute anything on the monitored machine.
+- **Monitoring agent** — a single-file, standard-library-only Python script that runs on Windows, Linux, or macOS any CPU architecture. Collects CPU/RAM/disk stats natively and reports them to the backend over authenticated HTTP(S). Never receives inbound connections — all communication is outbound, so the server can never execute anything on the monitored machine.
 - **Django REST API** — the central hub. Handles user auth (JWT), device registration, telemetry ingestion, and serves data to the frontend.
 - **PostgreSQL** — stores users, devices, and telemetry readings.
 - **React dashboard** — lets a logged-in user see all their registered devices, online/offline status, and live resource usage, with polling-based auto-refresh.
@@ -62,7 +62,7 @@ Agents never see a username/password — only a random token generated at device
 
 ## Tech stack
 
-- **Agent**: Python, `psutil`, `requests`
+- **Agent**: Python standard library only (no third-party packages; Windows/Linux/macOS)
 - **Backend**: Django, Django REST Framework, `djangorestframework-simplejwt`, `django-cors-headers`, PostgreSQL
 - **Frontend**: React (Vite), `axios`, `react-router-dom`
 
@@ -96,16 +96,35 @@ Visit `http://localhost:5173/login`.
 
 ### Agent
 
-```bash
-cd monitoring-agent
-python -m venv venv
-source venv/bin/activate
-pip install psutil requests
+The agent is a single, dependency-free Python file that runs on Windows, Linux, and macOS with Python 3.8+ (no `pip install` needed).
 
-python agent.py --server http://localhost:8000 --token <device-token-from-dashboard>
+Download it from the website (login page or dashboard), or directly from the server:
+
+```bash
+curl -O http://<server>/api/agent/download/
 ```
 
-Register a device from the dashboard first to get its token.
+Or fetch the latest version straight from GitHub:
+
+```bash
+curl -O https://raw.githubusercontent.com/chaitanya-76/Multi-Monitor/main/monitoring-agent/Monitoring%20Agent/agent.py
+```
+
+The server streams the agent from GitHub on every download (`AGENT_DOWNLOAD_URL` in the backend settings), so pushing an updated `agent.py` to the `main` branch makes the new version available on the website without redeploying.
+
+Register a device from the dashboard first to get a one-time code, then on the machine you want to monitor:
+
+```bash
+python agent.py --server http://<server> --code <one-time-code>
+```
+
+Or run without `--code` and paste the code when prompted:
+
+```bash
+python agent.py --server http://<server>
+```
+
+The pairing is saved to `~/.multi_monitor/agent.json`; after that, just run `python agent.py`. Use `--reset` if the device was deleted or the server URL changed.
 
 ## MVP scope (done)
 

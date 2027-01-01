@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api'
+import AgentDownload from '../components/AgentDownload'
 import AnimatedNumber from '../components/AnimatedNumber'
 import AppShell from '../components/AppShell'
 import Sparkline from '../components/Sparkline'
@@ -133,6 +134,7 @@ const Dashboard = () => {
 
     const remainingMs = enrollCode ? new Date(enrollCode.expires_at).getTime() - now : 0
     const expired = enrollCode ? remainingMs <= 0 : false
+    const serverUrl = typeof window !== 'undefined' ? window.location.origin : ''
 
     return (
         <DashboardShell>
@@ -155,6 +157,7 @@ const Dashboard = () => {
                             <span className="blink-dot size-1.5 rounded-full bg-emerald-600" />
                             Live · 5s
                         </span>
+                        <AgentDownload label="Download agent" />
                         <button
                             className="group inline-flex cursor-pointer items-center gap-2 bg-[#1c1b19] px-4 py-2.5 text-xs font-medium text-[#f2efe8] transition-all hover:bg-[#33302c] active:translate-y-px"
                             onClick={openEnrollDialog}
@@ -301,6 +304,7 @@ const Dashboard = () => {
                     loading={enrollLoading}
                     error={enrollError}
                     remainingMs={remainingMs}
+                    serverUrl={serverUrl}
                     onClose={closeEnrollDialog}
                     onRetry={requestEnrollmentCode}
                 />
@@ -496,9 +500,9 @@ const DashboardSkeleton = () => (
     </main>
 )
 
-const EnrollDialog = ({ code, loading, error, remainingMs, expired, onRetry, onClose }) => (
+const EnrollDialog = ({ code, loading, error, remainingMs, expired, serverUrl, onRetry, onClose }) => (
     <div className="animate-fade fixed inset-0 z-50 flex items-center justify-center bg-[#1c1b19]/60 px-4 py-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="add-device-title">
-        <div className="animate-pop w-full max-w-md border border-[#1c1b19] bg-[#faf8f3] p-6 shadow-[8px_8px_0_rgba(28,27,25,0.25)] sm:p-7">
+        <div className="animate-pop max-h-[92vh] w-full max-w-md overflow-y-auto border border-[#1c1b19] bg-[#faf8f3] p-6 shadow-[8px_8px_0_rgba(28,27,25,0.25)] sm:p-7">
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a8378]">Pair a machine</p>
@@ -530,11 +534,26 @@ const EnrollDialog = ({ code, loading, error, remainingMs, expired, onRetry, onC
                         </div>
                     </div>
 
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border border-[#e4ded2] bg-[#f2efe8]/60 px-3 py-2.5">
+                        <div>
+                            <p className="text-xs font-medium text-[#1c1b19]">Need the agent?</p>
+                            <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#8a8378]">Latest from GitHub · Windows / Linux / macOS</p>
+                        </div>
+                        <AgentDownload label="Download" />
+                    </div>
+
                     <ol className="mt-6 space-y-2.5 text-sm leading-6 text-[#6b655c]">
-                        <li className="flex gap-3"><span className="font-mono text-[11px] leading-6 text-[#8a8378]">01</span><span>On the machine you want to monitor, open a terminal in the agent folder and run <code className="bg-[#eae5db] px-1.5 py-0.5 font-mono text-xs text-[#1c1b19]">python agent.py</code>.</span></li>
-                        <li className="flex gap-3"><span className="font-mono text-[11px] leading-6 text-[#8a8378]">02</span><span>Type the code above when the agent asks for it.</span></li>
+                        <li className="flex gap-3"><span className="font-mono text-[11px] leading-6 text-[#8a8378]">01</span><span>Download the agent on the machine you want to monitor. It only needs Python 3.8+ — no extra packages to install.</span></li>
+                        <li className="flex gap-3"><span className="font-mono text-[11px] leading-6 text-[#8a8378]">02</span><span>Run it with the command below (the one-time code is already included) or omit <code className="bg-[#eae5db] px-1.5 py-0.5 font-mono text-xs text-[#1c1b19]">--code</code> and type it when prompted.</span></li>
                         <li className="flex gap-3"><span className="font-mono text-[11px] leading-6 text-[#8a8378]">03</span><span>The device appears in this list and starts reporting within seconds.</span></li>
                     </ol>
+
+                    <div className="mt-4 border border-[#e4ded2] bg-[#f2efe8] p-3">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#8a8378]">Run on the monitored machine</p>
+                        <code className="mt-2 block break-all font-mono text-[11px] leading-5 text-[#1c1b19]">
+                            python agent.py --server {serverUrl} --code {code.code}
+                        </code>
+                    </div>
 
                     <div className="mt-7 flex items-center gap-3">
                         <button className="flex-1 cursor-pointer border border-[#d5cfc2] px-4 py-2.5 text-xs font-medium text-[#1c1b19] transition-colors hover:border-[#1c1b19]" onClick={onRetry} type="button">New code</button>
