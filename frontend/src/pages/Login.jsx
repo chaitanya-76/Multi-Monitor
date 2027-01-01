@@ -1,8 +1,9 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE } from '../api'
 
-const AUTH_URL = 'http://localhost:8000/api/auth'
+const AUTH_URL = `${API_BASE}/auth`
 
 const SAMPLE_READINGS = [
     { label: 'CPU', value: 34 },
